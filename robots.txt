@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://keonohousing.github.io/sitemap.xml
