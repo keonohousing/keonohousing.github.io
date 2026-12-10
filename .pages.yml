@@ -1,0 +1,74 @@
+media:
+  input: images
+  output: images
+
+content:
+  - name: site
+    label: 홈페이지 내용
+    type: file
+    path: data/site.json
+    format: json
+    fields:
+      - name: ongoing
+        label: 시공 사례 (공사 과정)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.t}'
+        fields:
+          - { name: t, label: 제목, type: string }
+          - { name: kind, label: 종류 (예 경량목구조 주택), type: string }
+          - { name: area, label: 지역, type: string }
+          - { name: stage, label: 공사 시기 (예 2025년 3~8월), type: string }
+          - { name: d, label: 설명, type: text }
+          - { name: photos, label: 사진 (첫 번째가 대표 사진), type: image, list: true }
+      - name: works
+        label: 완공 사례
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: '{fields.t}'
+        fields:
+          - { name: t, label: 제목, type: string }
+          - { name: kind, label: 종류, type: string }
+          - { name: area, label: 지역, type: string }
+          - { name: year, label: 완공 연도 (예 2025년), type: string }
+          - { name: d, label: 설명, type: text }
+          - { name: photos, label: 사진 (첫 번째가 대표 사진), type: image, list: true }
+      - { name: name, label: 회사 이름, type: string }
+      - { name: tag, label: 첫 화면 작은 글씨, type: string }
+      - { name: title, label: 첫 화면 큰 제목, type: text }
+      - { name: intro, label: 회사 소개, type: text }
+      - { name: phone, label: 전화번호, type: string }
+      - { name: address, label: 주소, type: string }
+      - { name: hours, label: 영업시간, type: string }
+      - { name: blog, label: 블로그 주소, type: string }
+      - { name: hero, label: 첫 화면 대표 사진, type: image }
+      - name: services
+        label: 시공 분야
+        type: object
+        list: true
+        fields:
+          - { name: t, label: 이름, type: string }
+          - { name: d, label: 설명, type: text }
+          - name: i
+            label: 아이콘
+            type: select
+            options:
+              values: [wood, steel, cabin, shop, conc, plan]
+      - name: promises
+        label: 약속
+        type: object
+        list: true
+        fields:
+          - { name: t, label: 제목, type: string }
+          - { name: d, label: 설명, type: text }
+      - name: steps
+        label: 진행 과정
+        type: object
+        list: true
+        fields:
+          - { name: t, label: 단계 이름, type: string }
+          - { name: d, label: 설명, type: text }
