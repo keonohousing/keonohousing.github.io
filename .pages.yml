@@ -50,8 +50,15 @@ content:
           - { name: area, label: 면적 (예 32.9㎡ (약 10평)), type: string }
           - { name: rooms, label: 구성, type: string }
           - { name: d, label: 설명 (줄마다 · 로 시작하면 특징 목록), type: text }
-          - { name: photos, label: 이미지 (첫 번째가 대표, 마지막은 평면도), type: image, list: true }
+          - { name: photos, label: 이미지 (첫 번째가 대표 외관, 두 번째가 평면도), type: image, list: true }
           - { name: caps, label: 이미지 이름 (위 이미지와 같은 순서), type: string, list: true }
+          - name: specs
+            label: 기본 사양표 (평면도 아래에 표로 나옴)
+            type: object
+            list: true
+            fields:
+              - { name: k, label: 항목 (예 연면적·외장재·창호·지붕), type: string }
+              - { name: v, label: 내용, type: string }
       - { name: name, label: 회사 이름, type: string }
       - { name: tag, label: 첫 화면 작은 글씨, type: string }
       - { name: title, label: 첫 화면 큰 제목, type: text }
