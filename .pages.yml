@@ -59,6 +59,13 @@ content:
             fields:
               - { name: k, label: 항목 (예 연면적·외장재·창호·지붕), type: string }
               - { name: v, label: 내용, type: string }
+              - name: sub
+                label: 세부 면적 (연면적 칸에만, 예 1층·다락)
+                type: object
+                list: true
+                fields:
+                  - { name: k, label: 구분 (예 1층), type: string }
+                  - { name: v, label: 면적, type: string }
       - { name: name, label: 회사 이름, type: string }
       - { name: tag, label: 첫 화면 작은 글씨, type: string }
       - { name: title, label: 첫 화면 큰 제목, type: text }
