@@ -1,0 +1,29 @@
+name: 검색용 페이지 자동 만들기
+on:
+  push:
+    branches: [main]
+    paths: ['data/site.json', 'tools/build_pages.py']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: build-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python3 tools/build_pages.py
+      - name: 바뀐 페이지 저장
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A index.html sitemap.xml ongoing works models
+          if git diff --cached --quiet; then echo "바뀐 내용 없음"; exit 0; fi
+          git commit -m "검색용 페이지 자동 갱신"
+          git pull --rebase origin main
+          git push
