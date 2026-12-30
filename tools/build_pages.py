@@ -49,6 +49,16 @@ def cut(s, n):
     return s if len(s) <= n else s[: n - 1].rstrip() + "…"
 
 
+def seo_desc(s, d, limit=80):
+    """검색용 설명: 전화번호까지 합쳐 80자(네이버 권장) 이내. 길면 낱말 단위로 자릅니다."""
+    tail = f" 건오건축 {d.get('phone') or ''}".rstrip()
+    room = limit - len(tail)
+    if len(s) > room:
+        s = s[: room - 1]
+        s = (s.rsplit(" ", 1)[0] if " " in s else s).rstrip(" ·,.") + "…"
+    return s + tail
+
+
 def slugs(items, k):
     """사례마다 바뀌지 않는 주소 이름. 대표 사진 파일명(예 geochang-01.jpg → geochang)을 쓰고, 없으면 제목으로 만듭니다."""
     out, used = [], set()
@@ -94,6 +104,7 @@ def head(title, desc, url, image):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{e(url)}">{f'<meta property="og:image" content="{e(image)}">' if image else ''}
 <link rel="canonical" href="{e(url)}">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="192x192" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap">
 <style>{CSS}</style>
 </head>
@@ -124,7 +135,7 @@ def detail(d, k, i, w, slug, sl):
     caps = w.get("caps") or []
     first = next((p for p in photos if p), "")
     title = f"{w.get('t')} | 건오건축 {NAME[k]}"
-    desc = cut(" · ".join(x for x in [meta_line(w, k), plain(w.get("d"))] if x), 140) + " 건오건축 1588-5869"
+    desc = seo_desc(" · ".join(x for x in [meta_line(w, k), plain(w.get("d"))] if x), d)
     lines = str(w.get("d") or "").split("\n")
     tx = [l.strip() for l in lines if l.strip() and not re.match(r"^\s*[·•-]", l)]
     bu = [re.sub(r"^\s*[·•-]\s*", "", l).strip() for l in lines if re.match(r"^\s*[·•-]", l)]
@@ -180,7 +191,7 @@ def list_page(d, k, sl):
         p = next((img(x) for x in w.get("photos") or [] if img(x)), "")
         th = f'<img src="/{e(p)}" alt="" loading="lazy" style="width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;float:right;margin-left:12px">' if p else ""
         lis.append(f'<li><a href="/{k}/{sl[n]}.html">{th}<b>{e(w.get("t"))}</b><small>{e(meta_line(w, k))}</small><br>{e(cut(plain(w.get("d")), 90))}<span style="clear:both;display:block"></span></a></li>')
-    return head(f"{NAME[k]} | 건오건축 대구 목조주택·철골주택", f"{lead} 대구·경북·경남·부산 건오건축 1588-5869", url,
+    return head(f"{NAME[k]} | 건오건축 대구 목조주택·철골주택", seo_desc(lead + ("" if k == "models" else " 대구·경북·경남·부산"), d), url,
                 f"{SITE}/{first}" if first else "") + f"""<main><div class="wrap">
 <p class="crumb"><a href="/">처음</a> › {NAME[k]}</p>
 <h1>건오건축 {NAME[k]}</h1><p>{e(lead)}</p>
